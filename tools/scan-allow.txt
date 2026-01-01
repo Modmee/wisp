@@ -1,0 +1,7 @@
+# tools/scan.py allow list: category<TAB>path regex<TAB>match regex<TAB>why this hit is fine. Keep every entry narrow.
+identifier	/runtime/node(\.exe)?$	.	word inside the official Node.js binary (V8 type names, ICU locale data); upstream build, unmodified, sha256-checked against nodejs.org SHASUMS256.txt; the words are listed in SCAN-REPORT
+personal:snowflake	/runtime/node(\.exe)?$	^\d{17,20}$	numeric constants and tables (V8, ICU, OpenSSL) inside the official Node.js binary; upstream, unmodified
+personal:ipv4	/runtime/node(\.exe)?$	^(1\.3\.0\.1|1\.3\.101\.11[0-3]|12\.4\.254\.21|13\.3\.12\.1|15\.1\.3\.4|21\.4\.2\.1|78\.3\.0\.0|8\.1\.2\.[45]|8\.1\.5\.1)$	ASN.1 object ids and version numbers inside the official Node.js binary (not addresses)
+personal:email	/runtime/(node(\.exe)?|LICENSE)$	^(appro@openssl\.org|c-tsai4@uiuc\.edu|einaros@gmail\.com|info@bnoordhuis\.nl|jeanphilippe\.aumasson@gmail\.com|jloup@gzip\.org|madler@alumni\.caltech\.edu|sindresorhus@gmail\.com|xiaokang\.qian@arm\.com)$	third-party authors credited in Node.js / OpenSSL / zlib / ws copyright notices, upstream and required by their licenses
+personal:email	/runtime/node(\.exe)?$	^(Jjlq@a\.gI|t4@8kgu\.Hc)$	random bytes in the official Node.js binary that happen to look like an address
+entropy:b64	/runtime/LICENSE$	lao-dictionary/LICENSE$	URL path of a third-party license (ICU Lao dictionary) in the Node.js LICENSE file

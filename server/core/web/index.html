@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="login" class="screen hidden">
+  <div class="card narrow">
+    <h1 class="brand"></h1>
+    <p>Paste the login token. It is the <code>token</code> line in <code>local-pair.json</code> in the data folder, and the server prints a login link when it starts.</p>
+    <form id="loginForm"><input id="loginToken" type="password" autocomplete="off" placeholder="token"><button>Log in</button></form>
+    <p id="loginErr" class="err"></p>
+  </div>
+</div>
+<div id="pairInfo" class="screen hidden">
+  <div class="card narrow">
+    <h1>Pairing link</h1>
+    <p>This link is for the desktop client. On this computer the client pairs by itself; to pair by hand run:</p>
+    <pre id="pairCmd"></pre>
+    <p><a href="/">Open the chat</a></p>
+  </div>
+</div>
+<div id="main" class="hidden">
+  <aside id="side">
+    <div class="sidehead"><span class="brand"></span><button id="newChat" title="New chat">+ New</button></div>
+    <nav id="tabs">
+      <button data-tab="chat" class="on">Chat</button><button data-tab="memory">Memory</button><button data-tab="schedule">Schedule</button>
+      <button data-tab="pages">Pages</button><button data-tab="devices">Desktop</button><button data-tab="settings">Settings</button>
+    </nav>
+    <ul id="chats"></ul>
+    <div class="sidefoot"><span id="engineLabel"></span> <button id="logout" class="link">log out</button></div>
+  </aside>
+  <section id="view">
+    <div id="tab-chat" class="tab">
+      <div id="msgs"></div>
+      <div id="approvals"></div>
+      <div id="status"></div>
+      <form id="composer"><textarea id="input" rows="2" placeholder="Message (Enter to send, Shift+Enter for a new line)"></textarea>
+        <div class="col"><button id="sendBtn">Send</button><button id="stopBtn" type="button" class="hidden">Stop</button></div></form>
+    </div>
+    <div id="tab-memory" class="tab hidden"><h2>Memory</h2><form id="memForm"><input id="memQ" placeholder="search"><button>Search</button></form><div id="memList"></div></div>
+    <div id="tab-schedule" class="tab hidden"><h2>Wakeups and routines</h2><div id="schedList"></div></div>
+    <div id="tab-pages" class="tab hidden"><h2>Pages</h2><div id="pageList"></div></div>
+    <div id="tab-devices" class="tab hidden"><h2>Desktop client</h2>
+      <p>The desktop client lets the assistant see this screen and work other apps. On this computer it pairs by itself (it reads <code>local-pair.json</code>). To pair by hand, make a code:</p>
+      <button id="mkCode">Make a pairing code</button><pre id="codeOut" class="hidden"></pre><div id="devList"></div></div>
+    <div id="tab-settings" class="tab hidden"><h2>Settings</h2>
+      <div id="firstRun" class="notice hidden">Pick an engine, paste its key and choose a model to start.</div>
+      <form id="setForm">
+        <label>Engine <select id="sEngine"></select></label>
+        <div id="keyRow"><label><span id="keyLabel">Key</span> <input id="sKey" type="password" autocomplete="off" placeholder="paste the key"></label>
+          <span id="keyState" class="muted"></span> <button type="button" id="saveKey">Save key</button> <button type="button" id="delKey" class="link">remove</button></div>
+        <label id="baseRow">Local server address <input id="sBase" placeholder="http://127.0.0.1:1234/v1"></label>
+        <label>Model <input id="sModel" list="modelList" placeholder="model id"></label> <button type="button" id="loadModels">Load the list</button>
+        <datalist id="modelList"></datalist>
+        <label>Approvals <select id="sApprovals"><option value="ask">Ask before commands, desktop actions and file changes outside the workspace</option><option value="trusted">Trusted: act without asking</option></select></label>
+        <label>Assistant name <input id="sName" placeholder="(default)"></label>
+        <label>Step limit per turn <input id="sSteps" type="number" min="1" max="200"></label>
+        <button>Save settings</button> <span id="setMsg" class="muted"></span>
+      </form>
+      <p class="muted">Keys are kept in <code id="dataDir"></code> on this computer and are only sent to the engine you pick.</p>
+    </div>
+  </section>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
